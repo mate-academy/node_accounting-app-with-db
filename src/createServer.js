@@ -12,7 +12,9 @@ function createServer() {
     const { name } = req.body;
 
     if (!name) {
-      return res.sendStatus(400);
+      return res.status(400).json({
+        error: 'Name is required',
+      });
     }
 
     const user = await User.create({ name });
@@ -30,7 +32,9 @@ function createServer() {
     const user = await User.findByPk(req.params.id);
 
     if (!user) {
-      return res.sendStatus(404);
+      return res.status(404).json({
+        error: 'User not found',
+      });
     }
 
     res.json(user);
@@ -40,7 +44,9 @@ function createServer() {
     const user = await User.findByPk(req.params.id);
 
     if (!user) {
-      return res.sendStatus(404);
+      return res.status(404).json({
+        error: 'User not found',
+      });
     }
 
     await user.update(req.body, { silent: true });
@@ -52,7 +58,9 @@ function createServer() {
     const user = await User.findByPk(req.params.id);
 
     if (!user) {
-      return res.sendStatus(404);
+      return res.status(404).json({
+        error: 'User not found',
+      });
     }
 
     await user.destroy();
@@ -70,13 +78,17 @@ function createServer() {
       amount === null ||
       !userId
     ) {
-      return res.sendStatus(400);
+      return res.status(400).json({
+        error: 'Required fields are missing',
+      });
     }
 
     const user = await User.findByPk(userId);
 
     if (!user) {
-      return res.sendStatus(400);
+      return res.status(400).json({
+        error: 'User not found',
+      });
     }
 
     const expense = await Expense.create({
@@ -143,7 +155,9 @@ function createServer() {
     const expense = await Expense.findByPk(req.params.id);
 
     if (!expense) {
-      return res.sendStatus(404);
+      return res.status(404).json({
+        error: 'Expense not found',
+      });
     }
 
     const result = expense.get({ plain: true });
@@ -151,14 +165,16 @@ function createServer() {
     delete result.createdAt;
     delete result.updatedAt;
 
-    res.json(expense);
+    res.json(result);
   });
 
   app.patch('/expenses/:id', async (req, res) => {
     const expense = await Expense.findByPk(req.params.id);
 
     if (!expense) {
-      return res.sendStatus(404);
+      return res.status(404).json({
+        error: 'Expense not found',
+      });
     }
 
     await expense.update(req.body);
@@ -168,14 +184,16 @@ function createServer() {
     delete result.createdAt;
     delete result.updatedAt;
 
-    res.json(expense);
+    res.json(result);
   });
 
   app.delete('/expenses/:id', async (req, res) => {
     const expense = await Expense.findByPk(req.params.id);
 
     if (!expense) {
-      return res.sendStatus(404);
+      return res.status(404).json({
+        error: 'Expense not found',
+      });
     }
 
     await expense.destroy();
