@@ -102,7 +102,9 @@ function createServer() {
     let expenses = await Expense.findAll();
 
     if (userId) {
-      expenses = expenses.filter((expense) => expense.userId === userId);
+      expenses = expenses.filter(
+        (expense) => String(expense.userId) === String(userId),
+      );
     }
 
     if (from) {
