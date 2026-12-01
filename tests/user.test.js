@@ -46,7 +46,7 @@ describe('User', () => {
       console.log(HOST);
     });
 
-    await User.destroy({ truncate: true });
+    await User.destroy({ where: {} });
   });
 
   afterEach(async () => {
