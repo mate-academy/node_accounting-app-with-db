@@ -6,7 +6,14 @@ const {
 } = require('./models/models');
 const { Op } = require('sequelize');
 
-const EDITABLE_FIELDS = ['spentAt', 'title', 'amount', 'category', 'note'];
+const EDITABLE_FIELDS = [
+  'userId',
+  'spentAt',
+  'title',
+  'amount',
+  'category',
+  'note',
+];
 
 const createServer = () => {
   const app = express();
@@ -174,6 +181,17 @@ const createServer = () => {
       res.json({ message: 'Expense not found' });
 
       return;
+    }
+
+    if (req.body.userId !== undefined) {
+      const user = await User.findByPk(req.body.userId);
+
+      if (!user) {
+        res.status(400);
+        res.json({ message: 'User not found' });
+
+        return;
+      }
     }
 
     const updates = {};
