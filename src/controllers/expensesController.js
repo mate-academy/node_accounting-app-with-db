@@ -8,7 +8,7 @@ const isValid = (exp) => {
     return false;
   }
 
-  if (!Number.isInteger(exp.amount)) {
+  if (!Number.isFinite(exp.amount)) {
     return false;
   }
 
