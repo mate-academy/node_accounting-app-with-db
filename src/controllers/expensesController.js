@@ -43,16 +43,17 @@ const isValid = (exp) => {
 
 const getAllExp = async (req, res) => {
   let { userId, categories, from, to } = req.query;
+  const user = await getOneUser(userId);
 
-  if (userId !== undefined && !getOneUser(userId)) {
+  if (userId !== undefined && !user) {
     userId = undefined;
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
 
-  if (categories !== undefined && !Array.isArray(categories)) {
-    categories = [categories];
+  if (typeof categories === 'string') {
+    categories = categories.split(',');
   }
 
   if (from !== undefined) {
@@ -85,7 +86,7 @@ const createExp = async (req, res) => {
   const newExp = req.body;
 
   if (!isValid(newExp)) {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
@@ -93,7 +94,7 @@ const createExp = async (req, res) => {
   const createdExpense = await expensesService.createExpense(newExp);
 
   if (!createdExpense) {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
@@ -105,7 +106,7 @@ const getOneExp = async (req, res) => {
   const expId = Number(req.params.id);
 
   if (Number.isNaN(expId)) {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
@@ -113,7 +114,7 @@ const getOneExp = async (req, res) => {
   const expense = await expensesService.getOneExpense(expId);
 
   if (!expense) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
@@ -125,7 +126,7 @@ const deleteExp = async (req, res) => {
   const expId = Number(req.params.id);
 
   if (Number.isNaN(expId)) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
@@ -133,7 +134,7 @@ const deleteExp = async (req, res) => {
   const expenseCount = await expensesService.removeExpense(expId);
 
   if (expenseCount === 0) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
@@ -146,13 +147,13 @@ const updateExp = async (req, res) => {
   const newExp = req.body;
 
   if (Number.isNaN(expId)) {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
 
   if (!newExp || Array.isArray(newExp)) {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
@@ -160,7 +161,7 @@ const updateExp = async (req, res) => {
   const expToUpdate = await expensesService.getOneExpense(expId);
 
   if (!expToUpdate) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
@@ -175,7 +176,7 @@ const updateExp = async (req, res) => {
   };
 
   if (!isValid(changedExpense)) {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
@@ -183,7 +184,7 @@ const updateExp = async (req, res) => {
   const updated = await expensesService.updateExpense(expId, changedExpense);
 
   if (!updated) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }

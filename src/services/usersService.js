@@ -20,8 +20,14 @@ const removeUser = (userId) => {
   return User.destroy({ where: { id: userId } });
 };
 
-const changeUser = (userId, userName) => {
-  return User.update({ name: userName }, { where: { id: userId } });
+const changeUser = async (userId, userName) => {
+  const user = await getOneUser(userId);
+
+  if (!user) {
+    return null;
+  }
+
+  return user.update({ name: userName });
 };
 
 module.exports = {

@@ -12,7 +12,7 @@ const createUser = async (req, res) => {
   const userName = req.body?.name;
 
   if (typeof userName !== 'string') {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
@@ -24,17 +24,10 @@ const createUser = async (req, res) => {
 
 const getUser = async (req, res) => {
   const userId = req.params.id;
-
-  // if (Number.isNaN(userId)) {
-  //   res.sendStatus(400);
-
-  //   return;
-  // }
-
   const user = await usersServices.getOneUser(userId);
 
   if (!user) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
@@ -44,17 +37,10 @@ const getUser = async (req, res) => {
 
 const deleteUser = async (req, res) => {
   const userId = req.params.id;
-
-  // if (Number.isNaN(userId)) {
-  //   res.sendStatus(404);
-
-  //   return;
-  // }
-
   const deleteCount = await usersServices.removeUser(userId);
 
   if (deleteCount === 0) {
-    res.sendStatus(404);
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
@@ -67,28 +53,20 @@ const updateUser = async (req, res) => {
   const userName = req.body?.name;
 
   if (typeof userName !== 'string') {
-    res.sendStatus(400);
+    res.status(400).json({ message: 'Bad request' });
 
     return;
   }
 
-  // if (Number.isNaN(userId)) {
-  //   res.sendStatus(404);
+  const updatedUser = await usersServices.changeUser(userId, userName);
 
-  //   return;
-  // }
-
-  const updated = await usersServices.changeUser(userId, userName);
-
-  if (updated[0] === 0) {
-    res.sendStatus(404);
+  if (!updatedUser) {
+    res.status(404).json({ message: 'Not found' });
 
     return;
   }
 
-  const user = await usersServices.getOneUser(userId);
-
-  res.json(user);
+  res.json(updatedUser);
 };
 
 module.exports = {
