@@ -159,7 +159,14 @@ function createServer() {
   });
 
   app.patch('/expenses/:id', async (req, res) => {
-    const allowedFields = ['spentAt', 'title', 'amount', 'category', 'note'];
+    const allowedFields = [
+      'spentAt',
+      'title',
+      'amount',
+      'category',
+      'note',
+      'userId',
+    ];
 
     const args = req.body || {};
     const id = req.params.id;
@@ -168,6 +175,18 @@ function createServer() {
 
     if (!currentExpense) {
       return res.status(404).send({ error: 'Not found' });
+    }
+
+    if (Object.hasOwn(args, 'userId')) {
+      if (!args.userId) {
+        return res.status(400).send({ error: 'User ID is required' });
+      }
+
+      const user = await User.findByPk(args.userId);
+
+      if (!user) {
+        return res.status(400).send({ error: 'User not found' });
+      }
     }
 
     await currentExpense.update(args, {
