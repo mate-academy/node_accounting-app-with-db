@@ -47,14 +47,14 @@ function createServer() {
     const { name } = req.body || {};
     const id = req.params.id;
 
-    if (!name) {
-      return res.status(400).send({ error: 'Name is required' });
-    }
-
     const user = await User.findByPk(id);
 
     if (!user) {
       return res.status(404).send({ error: 'User not found' });
+    }
+
+    if (!name) {
+      return res.status(400).send({ error: 'Name is required' });
     }
 
     await user.update({ name });
