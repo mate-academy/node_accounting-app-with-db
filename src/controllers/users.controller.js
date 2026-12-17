@@ -37,6 +37,14 @@ const create = async (req, res) => {
 
 const update = async (req, res) => {
   const { id } = req.params;
+  const user = isUuid(id) ? await usersService.getById(id) : null;
+
+  if (!user) {
+    res.status(404).send(NOT_FOUND);
+
+    return;
+  }
+
   const name = req.body?.name;
 
   if (!isNonEmptyString(name)) {
@@ -45,15 +53,7 @@ const update = async (req, res) => {
     return;
   }
 
-  const user = isUuid(id) ? await usersService.update(id, name.trim()) : null;
-
-  if (!user) {
-    res.status(404).send(NOT_FOUND);
-
-    return;
-  }
-
-  res.send(user);
+  res.send(await usersService.update(id, name.trim()));
 };
 
 const remove = async (req, res) => {
