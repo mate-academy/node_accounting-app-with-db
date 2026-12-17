@@ -5,7 +5,7 @@ const {
   models: { Expense },
 } = require('../models/models');
 
-const getAll = ({ userId, categories, from, to }) => {
+const getAll = ({ userId, categories = [], from, to } = {}) => {
   const where = {};
 
   if (userId) {
