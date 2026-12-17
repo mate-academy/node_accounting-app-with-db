@@ -12,7 +12,7 @@ const Expense = sequelize.define(
       primaryKey: true,
     },
     userId: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.UUID,
       allowNull: false,
     },
     spentAt: {
@@ -24,15 +24,14 @@ const Expense = sequelize.define(
       allowNull: false,
     },
     amount: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.DOUBLE,
       allowNull: false,
     },
     category: {
       type: DataTypes.STRING,
-      /* allowNull: false, */
     },
     note: {
-      type: DataTypes.STRING,
+      type: DataTypes.TEXT,
     },
   },
   {

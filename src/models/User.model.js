@@ -7,8 +7,8 @@ const User = sequelize.define(
   'User',
   {
     id: {
-      type: DataTypes.INTEGER,
-      autoIncrement: true,
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
     name: {
@@ -18,6 +18,15 @@ const User = sequelize.define(
   },
   {
     timestamps: false,
+    hooks: {
+      // PostgreSQL only truncates a table referenced by a foreign key
+      // when CASCADE is used
+      beforeBulkDestroy(options) {
+        if (options.truncate) {
+          options.cascade = true;
+        }
+      },
+    },
   },
 );
 
