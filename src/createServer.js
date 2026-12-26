@@ -46,7 +46,7 @@ const createServer = () => {
         const fromTime = Date.parse(from);
 
         if (Number.isNaN(fromTime)) {
-          res.sendStatus(400);
+          res.status(400).json({ error: 'Bad request' });
 
           return;
         }
@@ -58,7 +58,7 @@ const createServer = () => {
         const toTime = Date.parse(to);
 
         if (Number.isNaN(toTime)) {
-          res.sendStatus(400);
+          res.status(400).json({ error: 'Bad request' });
 
           return;
         }
@@ -72,7 +72,7 @@ const createServer = () => {
       res.status(200).json(expenses);
     } catch (error) {
       if (error?.parent?.code === '22P02') {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -88,7 +88,7 @@ const createServer = () => {
       const user = await User.findByPk(id);
 
       if (!user) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -96,7 +96,7 @@ const createServer = () => {
       res.status(200).json(user);
     } catch (error) {
       if (error?.parent?.code === '22P02') {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -111,7 +111,7 @@ const createServer = () => {
       const expense = await Expense.findByPk(id);
 
       if (!expense) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -119,7 +119,7 @@ const createServer = () => {
       res.status(200).json(expense);
     } catch (error) {
       if (error?.parent?.code === '22P02') {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -131,7 +131,7 @@ const createServer = () => {
     const { name } = req.body || {};
 
     if (typeof name !== 'string' || !name.trim()) {
-      res.sendStatus(400);
+      res.status(400).json({ error: 'Bad request' });
 
       return;
     }
@@ -144,7 +144,7 @@ const createServer = () => {
       res.status(201).json(user);
     } catch (error) {
       if (error?.name === 'SequelizeValidationError') {
-        res.sendStatus(400);
+        res.status(400).json({ error: 'Bad request' });
 
         return;
       }
@@ -163,7 +163,7 @@ const createServer = () => {
       !Number.isFinite(amount) ||
       amount === null
     ) {
-      res.sendStatus(400);
+      res.status(400).json({ error: 'Bad request' });
 
       return;
     }
@@ -172,7 +172,7 @@ const createServer = () => {
       const user = await User.findByPk(userId);
 
       if (!user) {
-        res.sendStatus(400);
+        res.status(400).json({ error: 'Bad request' });
 
         return;
       }
@@ -194,7 +194,7 @@ const createServer = () => {
         error?.name === 'SequelizeValidationError' ||
         error?.name === 'SequelizeForeignKeyConstraintError'
       ) {
-        res.sendStatus(400);
+        res.status(400).json({ error: 'Bad request' });
 
         return;
       }
@@ -214,7 +214,7 @@ const createServer = () => {
       });
 
       if (deletedCount === 0) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -226,7 +226,7 @@ const createServer = () => {
       res.sendStatus(204);
     } catch (error) {
       if (error?.parent?.code === '22P02') {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -243,7 +243,7 @@ const createServer = () => {
       });
 
       if (deletedCount === 0) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -251,7 +251,7 @@ const createServer = () => {
       res.sendStatus(204);
     } catch (error) {
       if (error?.parent?.code === '22P02') {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -265,7 +265,7 @@ const createServer = () => {
     const { name } = req.body || {};
 
     if (typeof name !== 'string' || !name.trim()) {
-      res.sendStatus(400);
+      res.status(400).json({ error: 'Bad request' });
 
       return;
     }
@@ -274,7 +274,7 @@ const createServer = () => {
       const user = await User.findByPk(id);
 
       if (!user) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -287,7 +287,7 @@ const createServer = () => {
         error?.name === 'SequelizeValidationError' ||
         error?.parent?.code === '22P02'
       ) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -306,7 +306,7 @@ const createServer = () => {
 
     if (spentAt !== undefined) {
       if (Number.isNaN(Date.parse(spentAt))) {
-        res.sendStatus(400);
+        res.status(400).json({ error: 'Bad request' });
 
         return;
       }
@@ -316,7 +316,7 @@ const createServer = () => {
 
     if (title !== undefined) {
       if (typeof title !== 'string' || title.trim().length === 0) {
-        res.sendStatus(400);
+        res.status(400).json({ error: 'Bad request' });
 
         return;
       }
@@ -329,7 +329,7 @@ const createServer = () => {
         !Number.isFinite(amount) ||
         amount <= 0
       ) {
-        res.sendStatus(400);
+        res.status(400).json({ error: 'Bad request' });
 
         return;
       }
@@ -349,7 +349,7 @@ const createServer = () => {
       const expense = await Expense.findByPk(id);
 
       if (!expense) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
@@ -358,7 +358,7 @@ const createServer = () => {
         const user = await User.findByPk(patch.userId);
 
         if (!user) {
-          res.sendStatus(400);
+          res.status(400).json({ error: 'Bad request' });
 
           return;
         }
@@ -374,7 +374,7 @@ const createServer = () => {
         error?.name === 'SequelizeValidationError' ||
         error?.name === 'SequelizeForeignKeyConstraintError'
       ) {
-        res.sendStatus(404);
+        res.status(404).json({ error: 'Not found' });
 
         return;
       }
