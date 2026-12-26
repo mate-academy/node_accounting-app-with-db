@@ -16,7 +16,7 @@ const createServer = () => {
 
       res.status(200).json(users);
     } catch (error) {
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -77,7 +77,7 @@ const createServer = () => {
         return;
       }
 
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -100,7 +100,7 @@ const createServer = () => {
 
         return;
       }
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -123,7 +123,7 @@ const createServer = () => {
 
         return;
       }
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -148,7 +148,7 @@ const createServer = () => {
 
         return;
       }
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -199,7 +199,7 @@ const createServer = () => {
         return;
       }
 
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -230,7 +230,7 @@ const createServer = () => {
 
         return;
       }
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -256,7 +256,7 @@ const createServer = () => {
         return;
       }
 
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -291,7 +291,7 @@ const createServer = () => {
 
         return;
       }
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
@@ -379,7 +379,7 @@ const createServer = () => {
         return;
       }
 
-      next(error);
+      res.status(500).json({ error: 'Internal server error' });
     }
   });
 
